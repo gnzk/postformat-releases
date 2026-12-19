@@ -1,0 +1,32 @@
+PostFormat — Proprietary Software License
+Copyright © 2026 PostFormat. All rights reserved.
+
+This software, including its source code, compiled binaries, visual identity,
+documentation and assets, is proprietary. No open-source license is granted.
+
+Subject to the terms in TERMS.md, you are granted a limited, revocable,
+non-exclusive, non-transferable license to install and use an official,
+unmodified build of PostFormat on computers you own or are authorized to
+administer, for personal or internal use.
+
+You may not:
+- redistribute, sell, sublicense, rent, lease or host the software for third
+  parties without prior written permission;
+- copy, modify, merge or create derivative works from the software except where
+  applicable law expressly permits;
+- reverse engineer, decompile or disassemble the software except where
+  applicable law expressly permits;
+- remove copyright, trademark, license or attribution notices;
+- use the software to violate laws, third-party rights or the security of any
+  computer you do not own or administer.
+
+Third-party components remain governed by their own licenses and notices.
+"PostFormat" and the PostFormat logo are trademarks of their respective owner.
+Microsoft, Windows, Discord, Supabase, GitHub and other names are trademarks of
+their respective owners; PostFormat is not affiliated with or endorsed by them.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, TO THE MAXIMUM
+EXTENT PERMITTED BY LAW. THE FULL DISCLAIMERS AND LIMITATIONS ARE IN TERMS.md.
+
+For licensing or distribution requests, use the official project contact
+published by the distributor.
