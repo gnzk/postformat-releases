@@ -8,10 +8,13 @@ var PLACEHOLDER_OWNER = "SEU_USUARIO_GITHUB";
 */
 function publisherNameFromAppUpdateYaml(yaml) {
 	if (!yaml) return null;
-	const match = /^publisherName:\s*(.+)$/m.exec(yaml);
-	if (!match) return null;
-	const value = match[1]?.trim().replace(/^['"]|['"]$/g, "") ?? "";
-	return value.length > 0 && value !== "null" && value !== "~" ? value : null;
+	try {
+		const value = require("js-yaml").load(yaml)?.publisherName;
+		const names = Array.isArray(value) ? value : [value];
+		return names.length && names.every(name => typeof name === "string" && name.trim()) ? names[0] : null;
+	} catch {
+		return null;
+	}
 }
 function resolveUpdateAvailability(options) {
 	if (!options.isPackaged) return {
@@ -23,6 +26,11 @@ function resolveUpdateAvailability(options) {
 		ready: false,
 		phase: "unsupported",
 		messageKey: "update.portableBuild"
+	};
+	if (!options.isInstalled) return {
+		ready: false,
+		phase: "unsupported",
+		messageKey: "update.developmentBuild"
 	};
 	if (!options.enabled) return {
 		ready: false,

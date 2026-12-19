@@ -446,6 +446,7 @@ async function start() {
 	const updateAvailability = resolveUpdateAvailability({
 		isPackaged: electron.app.isPackaged,
 		isPortable,
+		isInstalled: process.platform === "win32" && require("node:fs").existsSync(node_path.default.join(node_path.default.dirname(process.execPath), "postformat-installed.marker")),
 		enabled: brand.update.enabled,
 		owner: brand.update.owner,
 		repo: brand.update.repo,
@@ -471,6 +472,7 @@ async function start() {
 		logger
 	});
 	updateService = updates;
+	updates.startAutomaticChecks();
 	const releaseSite = brand.links.website.trim();
 	const releaseFeedUrl = releaseSite.startsWith("https://") ? new URL("/releases/latest.json", releaseSite).toString() : null;
 	const releaseFeed = new DefaultReleaseFeedService({

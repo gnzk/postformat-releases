@@ -12,21 +12,21 @@ function updateMessageText(status) {
     case "update.signingRequired":
       return "Atualizações exigem build assinado com publisherName. Sem assinatura, o canal fica desativado por segurança.";
     case "update.idle":
-      return "Nenhuma verificação automática. Você decide quando consultar o GitHub Releases oficial.";
+      return "A versão instalada consulta o GitHub Releases automaticamente ao iniciar e a cada 6 horas.";
     case "update.checking":
       return "Consultando a release oficial…";
     case "update.upToDate":
       return "Você já está na versão mais recente deste canal.";
     case "update.available":
       return status.availableVersion
-        ? `Versão ${status.availableVersion} disponível. O download ainda não começou.`
-        : "Atualização disponível. O download ainda não começou.";
+        ? `Versão ${status.availableVersion} disponível. O download pode ser iniciado.`
+        : "Atualização disponível.";
     case "update.downloading":
       return status.progressPercent === null
         ? "Baixando a atualização verificada…"
         : `Baixando a atualização verificada… ${status.progressPercent}%`;
     case "update.downloaded":
-      return "Atualização baixada e verificada. Reinicie para instalar quando quiser.";
+      return "Atualização baixada e verificada. Será instalada ao sair do PostFormat. Você também pode reiniciar agora.";
     case "update.installing":
       return "Fechando o PostFormat para instalar a atualização…";
     case "update.checkFailed":

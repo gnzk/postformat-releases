@@ -84,8 +84,8 @@ var brand = {
 	update: {
 		enabled: true,
 		provider: "github",
-		owner: "SEU_USUARIO_GITHUB",
-		repo: "postformat",
+		owner: "gnzk",
+		repo: "postformat-releases",
 		channel: "latest",
 		requireSignedUpdates: true
 	},

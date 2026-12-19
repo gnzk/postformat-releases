@@ -11,7 +11,7 @@ var ElectronUpdaterAdapter = class {
 	downloadedListeners = /* @__PURE__ */ new Set();
 	constructor(options) {
 		electron_updater.autoUpdater.autoDownload = false;
-		electron_updater.autoUpdater.autoInstallOnAppQuit = false;
+		electron_updater.autoUpdater.autoInstallOnAppQuit = true;
 		electron_updater.autoUpdater.autoRunAppAfterInstall = true;
 		electron_updater.autoUpdater.allowPrerelease = false;
 		electron_updater.autoUpdater.allowDowngrade = false;

@@ -22,6 +22,9 @@ var DefaultUpdateService = class {
 	unsubDownloaded;
 	status;
 	downloadInFlight = false;
+	automaticTimer = null;
+	automaticStart = null;
+	disposed = false;
 	constructor(options) {
 		this.options = options;
 		this.clock = options.clock ?? { now: () => /* @__PURE__ */ new Date() };
@@ -36,8 +39,30 @@ var DefaultUpdateService = class {
 		}) ?? null;
 	}
 	dispose() {
+		this.disposed = true;
+		clearTimeout(this.automaticStart);
+		clearInterval(this.automaticTimer);
 		this.unsubProgress?.();
 		this.unsubDownloaded?.();
+	}
+	startAutomaticChecks() {
+		if (!this.adapter || this.disposed || this.automaticStart || this.automaticTimer) return;
+		const run = async () => {
+			if (this.disposed || !this.status.canCheck) return;
+			try {
+				const status = await this.check();
+				if (!this.disposed && status.canDownload) await this.download();
+			} catch {
+				this.options.logger?.warn("update.automatic_check_failed");
+			}
+		};
+		this.automaticStart = setTimeout(() => {
+			this.automaticStart = null;
+			void run();
+		}, 15000);
+		this.automaticTimer = setInterval(() => void run(), 6 * 60 * 60 * 1000);
+		this.automaticStart.unref?.();
+		this.automaticTimer.unref?.();
 	}
 	getStatus() {
 		return UpdateStatusSchema.parse(this.status);

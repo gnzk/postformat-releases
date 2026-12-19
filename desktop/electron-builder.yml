@@ -18,6 +18,7 @@ win:
     - target: portable
       arch: [x64]
 nsis:
+  include: build/installed.nsh
   artifactName: ${productName}-Setup-${version}.${ext}
   oneClick: false
   allowToChangeInstallationDirectory: true
