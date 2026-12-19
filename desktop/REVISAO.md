@@ -37,3 +37,15 @@ Build, verificação de sintaxe e sete testes automatizados passaram. A instala�
 - Verificações adicionais para a recuperação e a ordem dos fragmentos.
 
 A interface visual ainda precisa de validação no Electron atualizado. Não foram executadas operações de manutenção do Windows.
+
+## Empacotamento Windows
+
+Execute npm run package:win para gerar NSIS e portátil x64 em release/. Os pacotes locais foram gerados sem assinatura digital. Testes funcionais do aplicativo empacotado permanecem pendentes.
+
+## Cobertura
+
+COBERTURA-60.md relaciona as propostas às bases encontradas e às pendências. A existência de código relacionado não confirma funcionamento completo. O painel recebeu busca e favoritos.
+
+## Dependências de empacotamento
+
+A instalação do electron-builder reportou 13 avisos de vulnerabilidade em dependências de desenvolvimento, incluindo um de gravidade alta. Revise npm audit e atualize o empacotador antes de automatizar a distribuição.

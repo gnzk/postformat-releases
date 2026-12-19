@@ -6,11 +6,12 @@
 <meta name="description" content="PostFormat reúne ferramentas de diagnóstico, backup e manutenção para Windows. Conheça a beta e consulte os downloads oficiais.">
 <title>PostFormat — Central para Windows</title>
 <link rel="stylesheet" href="./styles.css">
+<script defer src="./site.js"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="#inicio"><span class="mark">P</span> PostFormat</a>
 <nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#seguranca">Segurança</a><a href="#duvidas">Dúvidas</a></nav>
-<a class="small" href="#download">Downloads</a></header>
+<div class="header-actions"><button id="theme-toggle" type="button" aria-pressed="false">Tema claro</button><a class="small" href="#download">Downloads</a></div></header>
 <main id="inicio">
 <section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> CENTRAL PARA WINDOWS</span>
 <h1>Seu Windows sob controle.</h1>
@@ -24,6 +25,7 @@
 <div class="chart"><svg viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 66 L25 61 L43 70 L61 43 L86 50 L105 35 L126 52 L146 42 L165 55 L188 22 L209 34 L229 26 L251 38 L272 17 L291 32 L317 20 L337 29 L360 11" fill="none" stroke="#a998ff" stroke-width="3"/></svg></div></div></div>
 <div class="caption">Ilustração conceitual do painel</div></div></section>
 <section id="recursos" class="section"><span class="eyebrow">01 / RECURSOS</span><h2>Ferramentas em um só lugar</h2>
+<label class="resource-search">Buscar recursos <input id="resource-search" type="search" placeholder="Ex. backup ou rede"></label><p id="resource-count" role="status" aria-live="polite"></p>
 <div class="cards">
 <article><span>01</span><h3>Diagnóstico</h3><p>Consulte informações de hardware e indicadores de saúde disponíveis no sistema.</p></article>
 <article><span>02</span><h3>Backup e restauração</h3><p>Prepare cópias de arquivos e consulte opções de recuperação.</p></article>
@@ -45,3 +47,4 @@
 </section></main>
 <footer>PostFormat · <a href="https://github.com/gnzk/postformat-releases">GitHub oficial</a></footer>
 </body></html>
+
