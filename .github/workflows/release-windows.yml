@@ -1,4 +1,4 @@
-name: Publish signed Windows release
+name: Publish Windows release
 on:
   push:
     branches: [postformat-evolution]
@@ -27,14 +27,18 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
+          WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME }}
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Versão inválida.' }
-          $tag = "v$version"
+          $signed = [bool]($env:CSC_LINK -and $env:WINDOWS_PUBLISHER_NAME)
+          $tag = if ($signed) { "v$version" } else { "v$version-preview" }
           gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
           $exists = $LASTEXITCODE -eq 0
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "publish=$(!$exists)" >> $env:GITHUB_OUTPUT
+          "signed=$signed" >> $env:GITHUB_OUTPUT
           if (!$exists) {
             $remoteTag = git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}"
             if ($remoteTag) {
@@ -43,14 +47,6 @@ jobs:
               if ($tagCommit -ne $env:GITHUB_SHA) { throw 'A tag existente aponta para outro commit.' }
             }
           }
-      - name: Validate release configuration
-        if: steps.version.outputs.publish == 'True'
-        shell: pwsh
-        env:
-          CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
-          WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME }}
-        run: |
-          if (!$env:CSC_LINK -or !$env:WINDOWS_PUBLISHER_NAME) { throw 'Configure o certificado e o nome do editor.' }
       - run: npm ci
         if: steps.version.outputs.publish == 'True'
       - run: npm test
@@ -58,32 +54,44 @@ jobs:
       - run: npm run check
         if: steps.version.outputs.publish == 'True'
       - name: Build signed installers
-        if: steps.version.outputs.publish == 'True'
+        if: steps.version.outputs.publish == 'True' && steps.version.outputs.signed == 'True'
         env:
           CSC_LINK: ${{ secrets.WINDOWS_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CSC_KEY_PASSWORD }}
           WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME }}
         run: npm run package:release
+      - name: Build unsigned preview
+        if: steps.version.outputs.publish == 'True' && steps.version.outputs.signed != 'True'
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run package:win -- --publish never
       - name: Verify and publish release
         if: steps.version.outputs.publish == 'True'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          SIGNED: ${{ steps.version.outputs.signed }}
         run: |
           $setup = @(Get-ChildItem release/*-Setup-*.exe)
           $portable = @(Get-ChildItem release/*-portable.exe)
           if ($setup.Count -ne 1 -or $portable.Count -ne 1) { throw 'Artefatos inesperados.' }
-          foreach ($file in @($setup[0], $portable[0])) {
-            $signature = Get-AuthenticodeSignature $file.FullName
-            if ($signature.Status -ne 'Valid') { throw "Assinatura inválida: $($file.Name)" }
-          }
           $metadata = 'release/latest.yml'
           $blockmap = "$($setup[0].FullName).blockmap"
           $config = 'release/win-unpacked/resources/app-update.yml'
-          if (!(Test-Path $metadata) -or !(Test-Path $blockmap) -or !(Test-Path $config)) { throw 'Metadados de atualização ausentes.' }
-          if (!(Select-String -Path $config -Pattern '^publisherName:')) { throw 'Editor ausente nos metadados.' }
+          if ($env:SIGNED -eq 'True') {
+            foreach ($file in @($setup[0], $portable[0])) {
+              $signature = Get-AuthenticodeSignature $file.FullName
+              if ($signature.Status -ne 'Valid') { throw "Assinatura inválida: $($file.Name)" }
+            }
+            if (!(Test-Path $metadata) -or !(Test-Path $blockmap) -or !(Test-Path $config)) { throw 'Metadados de atualização ausentes.' }
+            if (!(Select-String -Path $config -Pattern '^publisherName:')) { throw 'Editor ausente nos metadados.' }
+          }
           gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'A release já existe. Use uma nova versão.' }
-          gh release create $env:RELEASE_TAG $setup[0].FullName $portable[0].FullName $blockmap $metadata --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --generate-notes
+          if ($env:SIGNED -eq 'True') {
+            gh release create $env:RELEASE_TAG $setup[0].FullName $portable[0].FullName $blockmap $metadata --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --generate-notes
+          } else {
+            gh release create $env:RELEASE_TAG $setup[0].FullName $portable[0].FullName --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --prerelease --title "$env:RELEASE_TAG (sem assinatura)" --notes "Prévia sem assinatura digital. Atualização automática desativada nesta versão."
+          }
           if ($LASTEXITCODE -ne 0) { throw 'Falha ao publicar a release.' }

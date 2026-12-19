@@ -10,6 +10,28 @@ function GamesPage({ onNavigate }) {
   const [manual, setManual] = (0, import_react.useState)(emptyManual);
   const [manualOpen, setManualOpen] = (0, import_react.useState)(false);
   const [tab, setTab] = (0, import_react.useState)("library");
+  const pendingManual = (0, import_react.useRef)(null);
+  (0, import_react.useEffect)(() => {
+    if (!data.loading) {
+      const ids = new Set(data.games.map((game) => game.id));
+      setSelected((current) => current.every((id) => ids.has(id))
+        ? current : current.filter((id) => ids.has(id)));
+    }
+  }, [data.games, data.loading]);
+  (0, import_react.useEffect)(() => {
+    const pending = pendingManual.current;
+    if (!pending || data.saving || data.loading) return;
+    if (data.error) {
+      pendingManual.current = null;
+      return;
+    }
+    if (data.games.some((game) => game.launcher === "manual" &&
+      game.name === pending.name && game.executableName === pending.executableName)) {
+      pendingManual.current = null;
+      setManual(emptyManual);
+      setManualOpen(false);
+    }
+  }, [data.games, data.loading, data.saving, data.error]);
   const selectedSet = (0, import_react.useMemo)(
     () => new Set(selected),
     [selected],
@@ -23,13 +45,15 @@ function GamesPage({ onNavigate }) {
   };
   const handleAddManual = async () => {
     if (!manual.name.trim() || !manual.executableName.trim()) return;
+    pendingManual.current = {
+      name: manual.name.trim(),
+      executableName: manual.executableName.trim(),
+    };
     await addManual({
       name: manual.name.trim(),
       executableName: manual.executableName.trim(),
       ...(manual.installPath ? { installPath: manual.installPath } : {}),
     });
-    setManual(emptyManual);
-    setManualOpen(false);
   };
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
     className: "space-y-4 pb-8",
@@ -54,7 +78,7 @@ function GamesPage({ onNavigate }) {
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                 className: "mt-1 max-w-2xl text-sm text-muted",
                 children:
-                  "Lê Steam e Epic instaladas, sem login e sem nuvem. Saves usam um manifesto embutido. O Game Booster aplica perfis locais e restaura energia/overlay ao sair do jogo.",
+                  "Organize jogos locais, encontre saves e configure perfis de desempenho. A leitura de Steam e Epic acontece neste computador.",
               }),
             ],
           }),
@@ -168,6 +192,7 @@ function GamesPage({ onNavigate }) {
               className: "h-3.5 w-3.5",
             }),
             onClick: () => setTab("library"),
+            "aria-pressed": tab === "library",
             "data-testid": "games-tab-library",
             children: "Biblioteca e saves",
           }),
@@ -182,6 +207,7 @@ function GamesPage({ onNavigate }) {
               className: "h-3.5 w-3.5",
             }),
             onClick: () => setTab("booster"),
+            "aria-pressed": tab === "booster",
             "data-testid": "games-tab-booster",
             children: "Game Booster",
           }),
@@ -196,6 +222,7 @@ function GamesPage({ onNavigate }) {
               className: "h-3.5 w-3.5",
             }),
             onClick: () => setTab("automation"),
+            "aria-pressed": tab === "automation",
             "data-testid": "games-tab-automation",
             children: "Automação",
           }),
@@ -231,7 +258,8 @@ function GamesPage({ onNavigate }) {
                           { className: "h-3.5 w-3.5" },
                         ),
                         onClick: () => setManualOpen((value) => !value),
-                        children: "Manual",
+                        "aria-expanded": manualOpen,
+                        children: "Adicionar jogo",
                       }),
                     ],
                   }),

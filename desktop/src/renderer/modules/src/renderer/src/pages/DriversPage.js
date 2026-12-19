@@ -26,6 +26,7 @@ function DriversPage() {
       else setError(friendlyBridgeError(catalogResult.reason));
       if (suggestionsResult.status === "fulfilled")
         setSuggestions(unwrap(suggestionsResult.value));
+      else setSuggestions([]);
     } catch (cause) {
       if (mounted.current) setError(friendlyBridgeError(cause));
     } finally {
@@ -144,14 +145,14 @@ function DriversPage() {
     }
   };
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-    className: "space-y-4 pb-8",
+    className: "space-y-6 pb-8",
     "data-testid": "drivers-page",
     children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
             className:
-              "font-mono text-[10px] uppercase tracking-[0.24em] text-secondary",
+              "font-mono text-sm uppercase tracking-[0.24em] text-secondary",
             children: "Fabricantes oficiais",
           }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
@@ -169,7 +170,7 @@ function DriversPage() {
       error
         ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
             className:
-              "flex items-start justify-between gap-2 rounded-token border border-danger/30 bg-danger/10 px-4 py-2.5 text-[11px] text-danger",
+              "flex items-start justify-between gap-2 rounded-token border border-danger/30 bg-danger/10 px-4 py-2.5 text-sm text-danger",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
                 className: "flex items-start gap-2",
@@ -195,7 +196,7 @@ function DriversPage() {
       notice
         ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
             className:
-              "rounded-token border border-border/60 bg-elevated/25 px-4 py-2 text-[10px] text-muted",
+              "rounded-token border border-border/60 bg-elevated/25 px-4 py-2 text-sm text-muted",
             children: notice,
           })
         : null,
@@ -214,7 +215,7 @@ function DriversPage() {
                 className: "h-4 w-4 text-success",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-                className: "text-xs font-semibold text-text",
+                className: "text-base font-semibold text-text",
                 children: "Sugeridos para este PC",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
@@ -235,16 +236,16 @@ function DriversPage() {
                   ),
                 ),
               })
-            : suggestions.length === 0
+            : suggestedIds.size === 0
               ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                   className:
-                    "rounded-token border border-dashed border-border/70 px-4 py-3 text-[10px] text-muted",
+                    "rounded-token border border-dashed border-border/70 px-4 py-3 text-sm text-muted",
                   children:
                     "Nenhum link oficial combina com o hardware detectado. Veja o catálogo abaixo.",
                 })
               : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
                   className: "grid gap-3 md:grid-cols-2 xl:grid-cols-3",
-                  children: suggestions.slice(0, 6).map((suggestion) =>
+                  children: suggestions.filter((suggestion) => suggestion.matchesHardware).slice(0, 6).map((suggestion) =>
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
                       PeripheralCard,
                       {
@@ -270,11 +271,11 @@ function DriversPage() {
                 className: "h-4 w-4 text-primary",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-                className: "text-xs font-semibold text-text",
+                className: "text-base font-semibold text-text",
                 children: "Catálogo oficial",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-                className: "ml-auto font-mono text-[9px] text-muted",
+                className: "ml-auto font-mono text-xs text-muted",
                 children: [catalog.length, " links"],
               }),
             ],
@@ -331,13 +332,13 @@ function DriversPage() {
                 className: "h-4 w-4 text-primary",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                className: "text-xs font-semibold text-text",
+                className: "text-base font-semibold text-text",
                 children: "Adicionar link oficial",
               }),
             ],
           }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-            className: "mt-1 text-[10px] leading-relaxed text-muted",
+            className: "mt-1 text-sm leading-relaxed text-muted",
             children:
               "Informe o nome e uma URL HTTPS oficial. Domínios fora da allowlist de links do app não serão abertos, mesmo que o item seja salvo.",
           }),
@@ -351,16 +352,17 @@ function DriversPage() {
                 "aria-label": "Nome do periférico",
                 maxLength: 160,
                 className:
-                  "h-9 rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+                  "h-9 rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+                type: "url",
                 value: customUrl,
                 onChange: (event) => setCustomUrl(event.target.value),
                 placeholder: "https://fabricante.com/download",
                 "aria-label": "URL oficial",
                 maxLength: 2048,
                 className:
-                  "h-9 rounded-token-sm border border-border/70 bg-elevated/35 px-3 font-mono text-[10px] text-text outline-none",
+                  "h-9 rounded-token-sm border border-border/70 bg-elevated/35 px-3 font-mono text-sm text-text outline-none",
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
                 variant: "secondary",

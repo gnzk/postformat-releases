@@ -274,9 +274,13 @@ var DefaultCatalogService = class {
 	}
 	isConfigured() {
 		if (this.options.publicKeys.length === 0) return false;
-		if (!this.options.url.startsWith("https://")) return false;
-		if (this.options.url.includes("SEU_USUARIO_GITHUB")) return false;
-		return true;
+		try {
+			const url = new URL(this.options.url);
+			return url.protocol === "https:" && !url.username && !url.password &&
+				!url.href.includes("SEU_USUARIO_GITHUB");
+		} catch {
+			return false;
+		}
 	}
 	view() {
 		return CatalogViewSchema.parse({

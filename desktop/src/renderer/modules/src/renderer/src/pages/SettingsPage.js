@@ -19,6 +19,8 @@ function ToggleRow({ label, description, checked, onChange }) {
         type: "button",
         role: "switch",
         "aria-checked": checked,
+        "aria-label": label,
+        "aria-description": description,
         onClick: () => onChange(!checked),
         className: cn(
           "relative h-6 w-11 shrink-0 rounded-full border transition-colors",
@@ -97,7 +99,7 @@ function SettingsPage({ info, helper, contractVersion }) {
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                 className: "mt-1 max-w-2xl text-sm text-muted",
                 children:
-                  "Aparência, atualizações, privacidade e preferências locais. Nada aqui altera o Windows; a verificação de atualizações só acontece quando você clica e nunca baixa sozinha.",
+                  "Personalize a aparência, o movimento e as preferências locais. Na versão instalada assinada, as atualizações podem ser baixadas automaticamente.",
               }),
             ],
           }),
@@ -240,6 +242,7 @@ function SettingsPage({ info, helper, contractVersion }) {
                             "button",
                             {
                               type: "button",
+                              "aria-pressed": motionPreference === option.id,
                               onClick: () => setMotionPreference(option.id),
                               className: cn(
                                 "flex items-center justify-between gap-2 rounded-token-sm border px-3 py-2 text-left transition-colors",

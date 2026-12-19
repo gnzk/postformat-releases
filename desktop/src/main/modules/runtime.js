@@ -90,7 +90,8 @@ var brand = {
 		requireSignedUpdates: true
 	},
 	catalog: {
-		url: "https://raw.githubusercontent.com/SEU_USUARIO_GITHUB/postformat-catalogs/main/catalog.json",
+		// Configure somente quando houver um catálogo assinado publicado.
+		url: "",
 		publicKeys: [{
 			keyId: "postformat-catalog-2026-10",
 			publicKeyBase64: "MCowBQYDK2VwAyEA4Uczcj2n1NRhxxqo/Z6i6W2QgszZf1YEEqPuQ038r/8=",

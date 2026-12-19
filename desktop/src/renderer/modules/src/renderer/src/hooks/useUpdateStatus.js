@@ -30,12 +30,14 @@ function useUpdateStatus() {
     };
   }, [refresh]);
   (0, import_react.useEffect)(() => {
-    if (status?.phase !== "downloading") return;
-    const timer = window.setInterval(() => {
-      refresh();
-    }, 1e3);
-    return () => window.clearInterval(timer);
-  }, [refresh, status?.phase]);
+    if (!status?.configured) return;
+    const timer = window.setInterval(refresh, status.phase === "downloading" ? 1e3 : 3e4);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [refresh, status?.configured, status?.phase]);
   const check = (0, import_react.useCallback)(async () => {
     setBusy(true);
     setError(null);

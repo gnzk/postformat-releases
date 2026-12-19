@@ -59,7 +59,7 @@ function NewsPage({ onNavigate }) {
         );
       else if (result.error?.messageKey === "catalog.notConfigured")
         setNotice(
-          "A URL remota ainda não está configurada. O catálogo embutido está ativo.",
+          "O catálogo local está disponível. A distribuição ainda não configurou a sincronização remota.",
         );
       else
         setNotice(
@@ -73,7 +73,7 @@ function NewsPage({ onNavigate }) {
     }
   };
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-    className: "space-y-5 pb-8",
+    className: "pf-news-page space-y-5 pb-8",
     children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
         className:
@@ -261,7 +261,7 @@ function NewsPage({ onNavigate }) {
                               "span",
                               {
                                 className: "text-muted",
-                                children: "Atualizado",
+                                children: state.view.source === "bundled" ? "Carregado em" : "Atualizado em",
                               },
                             ),
                             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(

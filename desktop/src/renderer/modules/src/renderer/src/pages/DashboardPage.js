@@ -115,9 +115,9 @@ function DashboardPage({ info, helper, contractVersion, onNavigate }) {
     onRefreshCatalog: refreshCatalog,
   };
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-    className: "space-y-5 pb-8",
+    className: "pf-dashboard space-y-5 pb-8",
     children: [
-      (0, import_jsx_runtime.jsx)(QuickAccess, { onNavigate }),
+
       data.error
         ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
             className:
@@ -167,18 +167,18 @@ function DashboardPage({ info, helper, contractVersion, onNavigate }) {
                       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
                         className: "h-3 w-3",
                       }),
-                      "Núcleo seguro online",
+                      "Visão geral",
                     ],
                   }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
                     className:
                       "mt-4 font-display text-4xl font-semibold tracking-tight text-text sm:text-5xl",
-                    children: brand.name,
+                    children: "Seu computador, sob controle",
                   }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                     className:
                       "mt-2 max-w-xl text-sm leading-relaxed text-muted",
-                    children: brand.description["pt-BR"],
+                    children: "Acompanhe o estado do sistema, revise recomendações e acesse suas ferramentas em um só lugar.",
                   }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
                     className: "mt-5 flex flex-wrap gap-2",
@@ -274,13 +274,14 @@ function DashboardPage({ info, helper, contractVersion, onNavigate }) {
           }),
         ],
       }),
+      (0, import_jsx_runtime.jsx)(QuickAccess, { onNavigate }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-        "aria-label": "Estado do núcleo",
+        "aria-label": "Estado do aplicativo",
         className: "grid gap-2 sm:grid-cols-2 lg:grid-cols-4",
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RuntimeStat, {
-            label: "Ponte segura",
-            value: info ? "IPC conectado" : "Conectando…",
+            label: "Conexão local",
+            value: info ? "Conectado" : "Conectando…",
             testId: "bridge-status",
             icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
               className: "h-4 w-4",
@@ -320,10 +321,10 @@ function DashboardPage({ info, helper, contractVersion, onNavigate }) {
         ],
       }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeading, {
-        eyebrow: "Dashboard montável",
-        title: "Seu painel, na sua ordem.",
+        eyebrow: "Painel",
+        title: "Seus indicadores",
         description:
-          "Arraste os cartões pelo ícone de alça, remova o que não usa e escolha outro preset em Personalizar. Tudo fica salvo localmente.",
+          "Acompanhe seus cartões e organize o painel como preferir.",
         action: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
           className: "flex items-center gap-2",
           children: [

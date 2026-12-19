@@ -41,7 +41,7 @@ function TopBar({ activeNav, info, helper, onOpenPalette }) {
             onClick: onOpenPalette,
             className:
               "group flex h-10 min-w-[220px] items-center gap-2 rounded-full border border-border/70 bg-surface/65 px-4 text-left text-xs text-muted shadow-token backdrop-blur-xl transition-colors hover:border-primary/35 hover:text-text sm:min-w-[280px]",
-            "aria-label": "Abrir paleta de comandos",
+            "aria-label": "Abrir paleta de comandos (Ctrl+K)",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {
                 className: "h-3.5 w-3.5 text-muted group-hover:text-primary",
@@ -92,7 +92,7 @@ function TopBar({ activeNav, info, helper, onOpenPalette }) {
                 className: "h-3 w-3 text-success",
                 "aria-hidden": "true",
               }),
-              "Offline-first",
+              "Uso offline",
             ],
           }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Badge, {

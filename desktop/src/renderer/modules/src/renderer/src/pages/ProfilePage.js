@@ -60,12 +60,12 @@ function ProfilePage() {
     applyProfile(data.active);
   }, [applyProfile, data.active]);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-    className: "space-y-4 pb-28",
+    className: "mx-auto w-full max-w-6xl space-y-5 pb-28",
     "data-testid": "profile-page",
     children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
         className:
-          "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between",
+          "flex flex-col gap-4 rounded-token border border-border/70 bg-surface/65 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6",
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
             children: [
@@ -82,7 +82,7 @@ function ProfilePage() {
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                 className: "mt-1 max-w-2xl text-sm text-muted",
                 children:
-                  "Perfis locais cifrados, sessão opcional via Discord, trava por PIN/frase-senha, importação/exportação e sincronização E2EE. Nada aqui aplica tweaks ou formata o PC.",
+                  "Gerencie seus perfis locais, acesso à conta, bloqueio e sincronização em um só lugar.",
               }),
             ],
           }),
@@ -115,6 +115,7 @@ function ProfilePage() {
       }),
       data.error
         ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+            role: "alert",
             className:
               "flex items-start justify-between gap-2 rounded-token border border-danger/30 bg-danger/10 px-4 py-2.5 text-[11px] text-danger",
             children: [
@@ -141,6 +142,7 @@ function ProfilePage() {
         : null,
       data.notice
         ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+            role: "status",
             className:
               "flex items-start justify-between gap-2 rounded-token border border-success/30 bg-success/10 px-4 py-2.5 text-[11px] text-success",
             children: [
@@ -175,7 +177,7 @@ function ProfilePage() {
                   (data.security?.locked ? "Perfil bloqueado" : "Carregando…"),
               }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                className: "mt-0.5 text-[9px] text-muted",
+                className: "mt-1 text-xs text-muted",
                 children: data.active
                   ? `${data.active.owner.provider === "discord" ? "Discord" : "Local"} · ${data.active.optimizationProfileId} · ${data.active.appearance.theme.presetId}`
                   : "Desbloqueie na aba Segurança para acessar o perfil.",
@@ -206,6 +208,8 @@ function ProfilePage() {
         ],
       }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+        role: "group",
+        "aria-label": "Seções do perfil",
         className:
           "flex flex-wrap gap-1 rounded-token border border-border/70 bg-surface/55 p-1",
         "data-testid": "profile-tabs",
@@ -218,7 +222,7 @@ function ProfilePage() {
               size: "sm",
               variant: selected ? "primary" : "ghost",
               className: cn(
-                "h-8 rounded-token-sm px-3 text-[10px]",
+                "h-9 rounded-token-sm px-3 text-xs",
                 !selected && "text-muted",
               ),
               icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
@@ -229,6 +233,7 @@ function ProfilePage() {
                 document.getElementById("main-content")?.scrollTo({ top: 0 });
               },
               "data-testid": `profile-tab-${entry.id}`,
+              "aria-pressed": selected,
               children: entry.label,
             },
             entry.id,

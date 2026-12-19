@@ -5,6 +5,20 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = name => fs.readFileSync(path.join(__dirname, '../src/main/modules/src/main/updates', name), 'utf8');
 
+test('catálogo remoto exige URL HTTPS válida e chave pública', () => {
+  const catalog = fs.readFileSync(path.join(__dirname, '../src/main/modules/src/main/catalog/catalogService.js'), 'utf8');
+  const Service = vm.runInNewContext(catalog + '\n;DefaultCatalogService', { URL });
+  const configured = (url, publicKeys = [{}]) =>
+    Service.prototype.isConfigured.call({ options: { url, publicKeys } });
+  assert.equal(configured(''), false);
+  assert.equal(configured('https://'), false);
+  assert.equal(configured('http://example.com/catalog.json'), false);
+  assert.equal(configured('https://user:pass@example.com/catalog.json'), false);
+  assert.equal(configured('https://raw.githubusercontent.com/SEU_USUARIO_GITHUB/catalog.json'), false);
+  assert.equal(configured('https://example.com/catalog.json', []), false);
+  assert.equal(configured('https://example.com/catalog.json'), true);
+});
+
 test('atualização exige instalação e editor válido', () => {
   const resolve = vm.runInNewContext(source('updateAvailability.js') + '\n;resolveUpdateAvailability', { require });
   const options = {

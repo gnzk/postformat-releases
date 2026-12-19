@@ -39,6 +39,8 @@ A instalação NSIS verifica o GitHub Releases 15 segundos após iniciar e a cad
 
 O feed é gnzk/postformat-releases. A publicação automática ocorre ao enviar uma nova versão de package.json para a branch postformat-evolution. Uma versão já publicada é ignorada. Incremente a versão para publicar alterações.
 
+Sem certificado configurado, o fluxo publica uma prévia identificada como sem assinatura, com instalador e portátil. A prévia não participa do canal de atualização automática. Com o certificado configurado, o fluxo publica a versão estável assinada.
+
 Para habilitar a publicação, configure no GitHub Actions o segredo WINDOWS_CSC_LINK com o certificado Authenticode e, se necessário, WINDOWS_CSC_KEY_PASSWORD. Configure a variável WINDOWS_PUBLISHER_NAME com o nome do editor presente no certificado. O certificado deve ser confiável no Windows. A pipeline assina e verifica os executáveis antes de publicar o instalador, o portátil e os metadados.
 
 Sem certificado, npm run package:win gera builds locais sem assinatura e a atualização automática permanece desativada. A primeira instalação assinada deve ser feita manualmente. Builds anteriores sem configuração de atualização não conseguem receber esta mudança automaticamente.

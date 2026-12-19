@@ -1,6 +1,6 @@
 {
   "name": "postformat-editavel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "main": "dist/main/index.js",
   "engines": {
@@ -10,7 +10,7 @@
     "build": "node scripts/build.cjs",
     "check": "node scripts/check.cjs",
     "start": "npm run build && electron .",
-    "test": "npm run build && node --test scripts/test.cjs scripts/regression.cjs scripts/renderer-test.cjs scripts/update-test.cjs",
+    "test": "npm run build && node --test scripts/test.cjs scripts/regression.cjs scripts/renderer-test.cjs scripts/update-test.cjs scripts/seasonal-test.cjs",
     "doctor": "node scripts/doctor.cjs",
     "package:win": "npm run build && electron-builder --win --x64",
     "package:release": "npm run build && electron-builder --config electron-builder.release.cjs --win --x64 --publish never"

@@ -3204,3 +3204,47 @@ html.light .pf-bg-vignette {
 .pf-quick-item button { padding: .5rem .7rem; cursor: pointer; }
 .pf-quick-item .pf-pin { color: #f8cd77; border-left: 1px solid #514965; }
 .pf-quick p { margin-top: .7rem; font-size: .85rem; }
+
+/* Typography and responsive layout for catalog news. */
+.pf-news-page { container-type: inline-size; line-height: 1.5; }
+.pf-news-page .text-xs,
+.pf-news-page .text-\[10px\],
+.pf-news-page .text-\[11px\] { font-size: .875rem; line-height: 1.5; }
+.pf-news-page .text-sm { font-size: .9375rem; line-height: 1.6; }
+.pf-news-page .text-muted { color: rgb(var(--pf-muted-rgb)); }
+.pf-news-page .pf-hero-glow { opacity: .55; }
+.pf-news-page .font-mono { overflow-wrap: anywhere; }
+.pf-news-page .truncate { white-space: normal; overflow: visible; }
+.pf-news-page > .grid { grid-template-columns: minmax(0, 1fr); }
+.pf-news-page > .grid > * { min-width: 0; grid-column: auto; }
+@container (min-width: 680px) {
+  .pf-news-page > .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .pf-news-page > .grid > :nth-child(n+3) { grid-column: 1 / -1; }
+}
+
+/* Christmas decoration stays behind controls and never captures input. */
+html[data-theme="christmas"] .pf-seasonal-layer { pointer-events: none; }
+html[data-theme="christmas"] .pf-seasonal-snowflake {
+  background: #e9fff7;
+  box-shadow: 0 0 5px rgb(185 255 227 / .35);
+  will-change: auto;
+}
+html[data-theme="christmas"] .pf-seasonal-animated .pf-seasonal-snowflake {
+  animation-name: pf-christmas-snow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+html[data-theme="christmas"] .pf-hero-glow {
+  background: radial-gradient(circle, rgb(var(--pf-accent-rgb) / .2), transparent 68%);
+}
+@keyframes pf-christmas-snow {
+  0% { transform: translate3d(0, -10vh, 0); }
+  35% { transform: translate3d(14px, 31vh, 0); }
+  70% { transform: translate3d(-10px, 73vh, 0); }
+  100% { transform: translate3d(10px, 110vh, 0); }
+}
+html[data-motion="reduce"] .pf-seasonal-snowflake,
+html[data-bg-animated="false"] .pf-seasonal-snowflake { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-seasonal-snowflake { animation: none !important; top: var(--pf-snow-top, 0%) !important; }
+}

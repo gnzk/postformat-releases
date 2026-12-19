@@ -66,8 +66,8 @@ var BATS = [
 var SNOWFLAKES = Array.from({ length: 28 }, (_, index) => ({
   left: `${(index * 37 + 9) % 100}%`,
   top: `${(index * 19 + 4) % 100}%`,
-  delay: `${((index * 7) % 13) * 0.55}s`,
   duration: `${7 + (index % 6)}s`,
+  delay: `-${((index * 7) % 28) / 28 * (7 + (index % 6))}s`,
   size: 4 + (index % 4),
   opacity: 0.32 + (index % 4) * 0.13,
 }));
@@ -137,7 +137,8 @@ function SeasonalThemeLayer({ variant = "app" }) {
                   className: "pf-seasonal-snowflake",
                   style: {
                     left: flake.left,
-                    top: animated ? "-6%" : flake.top,
+                    top: animated ? "0%" : flake.top,
+                    "--pf-snow-top": flake.top,
                     width: flake.size,
                     height: flake.size,
                     opacity: flake.opacity,

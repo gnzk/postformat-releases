@@ -4,7 +4,7 @@ function Sidebar({ activeNav, onNavigate, info, helper }) {
   const setCompact = useUiStore((state) => state.setSidebarCompact);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
     className: cn(
-      "relative z-20 flex shrink-0 flex-col border-r border-border/60 bg-surface/45 backdrop-blur-2xl transition-[width] duration-300",
+      "relative z-20 flex shrink-0 flex-col border-r border-border/60 bg-surface/45 backdrop-blur-2xl transition-[width] duration-300 motion-reduce:transition-none",
       compact ? "w-[76px]" : "w-[248px]",
     ),
     "aria-label": "Navegação principal",
@@ -31,7 +31,7 @@ function Sidebar({ activeNav, onNavigate, info, helper }) {
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                     className:
                       "font-mono text-[9px] uppercase tracking-[0.2em] text-secondary",
-                    children: "Windows control",
+                    children: "Controle Windows",
                   }),
                 ],
               })
@@ -55,6 +55,7 @@ function Sidebar({ activeNav, onNavigate, info, helper }) {
           })
         : null,
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+        "aria-label": "Seções do aplicativo",
         className: "flex-1 space-y-0.5 overflow-y-auto px-2 pb-4",
         children: NAVIGATION_ITEMS.map((item) => {
           const active = item.id === activeNav;
@@ -67,6 +68,7 @@ function Sidebar({ activeNav, onNavigate, info, helper }) {
               title: compact
                 ? `${item.label} — ${item.description}`
                 : item.description,
+              "aria-label": item.label,
               "aria-current": active ? "page" : void 0,
               className: cn(
                 "group relative flex w-full items-center gap-3 rounded-token-sm px-3 py-2 text-left transition-all duration-200",
@@ -171,6 +173,7 @@ function Sidebar({ activeNav, onNavigate, info, helper }) {
         "aria-label": compact
           ? "Expandir barra lateral"
           : "Recolher barra lateral",
+        "aria-expanded": !compact,
         title: compact ? "Expandir barra lateral" : "Recolher barra lateral",
         children: compact
           ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {

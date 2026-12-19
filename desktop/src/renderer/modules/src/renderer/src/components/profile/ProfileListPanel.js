@@ -203,7 +203,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                                         /* @__PURE__ */ (0,
                                         import_jsx_runtime.jsx)("p", {
                                           className:
-                                            "text-[11px] font-semibold text-text",
+                                            "text-sm font-semibold text-text",
                                           children: summary.name,
                                         }),
                                         isActive
@@ -246,7 +246,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
                                     "p",
                                     {
-                                      className: "mt-0.5 text-[9px] text-muted",
+                                      className: "mt-0.5 text-xs text-muted",
                                       children: summary.locked
                                         ? `Conteúdo cifrado · ${formatDateTime(summary.updatedAt)}`
                                         : `${PROFILE_LABELS[summary.optimizationProfileId]} · ${summary.themePresetId ?? "tema padrão"} · ${formatDateTime(summary.updatedAt)}`,
@@ -265,7 +265,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                                       import_jsx_runtime.jsx)(Button, {
                                         size: "sm",
                                         variant: "ghost",
-                                        className: "h-7 px-2 text-[9px]",
+                                        className: "h-7 px-2 text-xs",
                                         icon: /* @__PURE__ */ (0,
                                         import_jsx_runtime.jsx)(
                                           ArrowRightLeft,
@@ -285,7 +285,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                                       size: "sm",
                                       variant: "ghost",
                                       className:
-                                        "h-7 px-2 text-[9px] text-danger",
+                                        "h-7 px-2 text-xs text-danger",
                                       icon: /* @__PURE__ */ (0,
                                       import_jsx_runtime.jsx)(Trash2, {
                                         className: "h-3 w-3",
@@ -317,7 +317,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                 className: "mt-4 border-t border-border/50 pt-3",
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                    className: "text-[10px] font-medium text-text",
+                    className: "text-xs font-medium text-text",
                     children: "Novo perfil",
                   }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -330,7 +330,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                         placeholder: "Ex.: Trabalho, Notebook",
                         "aria-label": "Nome do novo perfil",
                         className:
-                          "h-9 min-w-[160px] flex-1 rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+                          "h-9 min-w-[160px] flex-1 rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
                         "data-testid": "profile-new-name",
                       }),
                       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
@@ -414,7 +414,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                       children: [
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
                           className:
-                            "mb-1 block text-[9px] uppercase tracking-[0.14em] text-muted",
+                            "mb-1 block text-xs uppercase tracking-[0.14em] text-muted",
                           children: "Nome",
                         }),
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -422,7 +422,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                           onChange: (event) => setName(event.target.value),
                           maxLength: 60,
                           className:
-                            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+                            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
                           "data-testid": "profile-name",
                         }),
                       ],
@@ -432,7 +432,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                       children: [
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
                           className:
-                            "mb-1 block text-[9px] uppercase tracking-[0.14em] text-muted",
+                            "mb-1 block text-xs uppercase tracking-[0.14em] text-muted",
                           children: "Descrição",
                         }),
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -444,7 +444,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                             maxLength: 200,
                             rows: 2,
                             className:
-                              "w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 py-2 text-[10px] text-text outline-none",
+                              "w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 py-2 text-xs text-text outline-none",
                           },
                         ),
                       ],
@@ -454,7 +454,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                       children: [
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
                           className:
-                            "mb-1 block text-[9px] uppercase tracking-[0.14em] text-muted",
+                            "mb-1 block text-xs uppercase tracking-[0.14em] text-muted",
                           children: "Perfil de otimização",
                         }),
                         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
@@ -462,7 +462,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                           onChange: (event) =>
                             setOptimizationProfileId(event.target.value),
                           className:
-                            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-2 text-[11px] text-text outline-none",
+                            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-2 text-sm text-text outline-none",
                           children: Object.entries(PROFILE_LABELS).map(
                             ([value, label]) =>
                               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -478,7 +478,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                       ],
                     }),
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                      className: "text-[9px] leading-relaxed text-muted",
+                      className: "text-xs leading-relaxed text-muted",
                       children:
                         "Aparência, dashboard e preferências de movimento atuais serão gravados neste perfil. Aplicar um perfil restaura tema, sidebar compacta, fundo animado e movimento; o dashboard fica salvo para uso futuro. Tweaks não são reaplicados automaticamente.",
                     }),
@@ -506,7 +506,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                   ],
                 })
               : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                  className: "text-[10px] leading-relaxed text-muted",
+                  className: "text-xs leading-relaxed text-muted",
                   children:
                     "O perfil ativo está bloqueado ou indisponível. Abra a aba Segurança para desbloquear.",
                 }),
@@ -544,7 +544,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
         ),
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-            className: "text-[10px] text-text",
+            className: "text-xs text-text",
             children: [
               "Digite ",
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -559,7 +559,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
             onChange: (event) => setDeleteName(event.target.value),
             "aria-label": "Nome do perfil para confirmar",
             className:
-              "mt-2 h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+              "mt-2 h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
           }),
         ],
       }),
@@ -615,10 +615,10 @@ function ProfileListPanel({ profile, onApplyProfile }) {
             placeholder: "Frase-senha (mínimo 8 caracteres)",
             "aria-label": "Frase-senha de exportação",
             className:
-              "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+              "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
           }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-            className: "mt-2 text-[9px] leading-relaxed text-muted",
+            className: "mt-2 text-xs leading-relaxed text-muted",
             children:
               "A frase não é salva. Sem ela, o arquivo não pode ser importado.",
           }),
@@ -668,7 +668,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
           placeholder: "Frase-senha do arquivo",
           "aria-label": "Frase-senha de importação",
           className:
-            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-[11px] text-text outline-none",
+            "h-9 w-full rounded-token-sm border border-border/70 bg-elevated/35 px-3 text-sm text-text outline-none",
         }),
       }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Modal, {
@@ -701,7 +701,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
         ),
         children: data.importPreview
           ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-              className: "space-y-3 text-[10px] text-muted",
+              className: "space-y-3 text-xs text-muted",
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
                   className: "text-[12px] font-semibold text-text",
@@ -718,7 +718,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                   ],
                 }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-                  className: "font-mono text-[9px]",
+                  className: "font-mono text-xs",
                   children: data.importPreview.sourceFileName,
                 }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -751,7 +751,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                   ],
                 }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-                  className: "flex items-center gap-2 text-[10px] text-text",
+                  className: "flex items-center gap-2 text-xs text-text",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
                       type: "checkbox",
@@ -765,7 +765,7 @@ function ProfileListPanel({ profile, onApplyProfile }) {
                 data.importPreview.warnings.length > 0
                   ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
                       className:
-                        "rounded-token-sm border border-warning/30 bg-warning/10 px-3 py-2 text-[9px] leading-relaxed text-warning",
+                        "rounded-token-sm border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning",
                       children: data.importPreview.warnings.map((warning) =>
                         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
                           "p",
